@@ -1,0 +1,29 @@
+# Databricks Asset Bundle · lakehouse-sismico-aovivo
+# Docs: https://docs.databricks.com/dev-tools/bundles/
+bundle:
+  name: lakehouse_sismico
+
+include:
+  - resources/*.yml
+
+variables:
+  ano:
+    description: Ano dos eventos a ingerir na Bronze
+    default: "2025"
+
+targets:
+  dev:
+    # Recursos ganham prefixo "[dev <usuario>]" e schedules ficam pausados
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-03168799-7cbc.cloud.databricks.com
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-03168799-7cbc.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    permissions:
+      - user_name: ${workspace.current_user.userName}
+        level: CAN_MANAGE
